@@ -1,82 +1,45 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <header>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <nav>
             <ul>
                 <li><a href="#inicio">Início</a></li>
-                <li><a href="#quem-somos">Quem Somas</a></li>
-                <li><a href="#cardapio">Cardápio</a></li>
-                <li><a href="#videos">Vídeos</a></li>
+                <li><a href="#sobre-nos">Sobre nós</a></li>
                 <li><a href="#galeria">Fotos</a></li>
-                <li><a href="#contato">Contato</a></li>
+                <li><a href="#cardapio">Cardápio</a></li>
             </ul>
         </nav>
-    </header>
-    <title>Comidas Tradicionais Natalinas.</title>
-    <link rel="stylesheet" href="style.css">
+  <title>Sabores Natalinos</title>
 </head>
 <body>
-
-
-    <main>
-        <section id="inicio" style="display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; height: 500px; padding-bottom: 30px;">
-            <h1>Comidas Tradicionais Natalinas.</h1>
-        </section>
-<section id="quem-somos">
-    <h2>QUEM SOMOS</h2>
-  
-    <div class="fotos-container">
-        <img src="imagem/ceia-de-natal-19639.jpg" alt="Sobre o Casarão">
-        <img src="imagem/ceia-de-natal-19639.jpg" alt="Sobre o Casarão">
+  <header>
+      <div class="barra-pesquisa">
+        <input type="text" id="campoBusca" placeholder="Ex.: Chicken, Cake, Soup..." />
+        <button id="btnBuscar">Buscar</button>
+        <button class="btn-secundario" id="btnAleatoria">Receita surpresa</button>
     </div>
-
-    <div class="texto-container">
-       <p></p>
-
-    </div>
-</section>
-
-        <section id="videos">
-            <h2>FAÇA SUA RESERVA AGORA</h2>
-            <p>Nossas reservas são feitas por WhatsApp.</p>
+</header>
+  <main>
+        <section id="inicio">
+            <h1>O sabor do Natal começa aqui.</h1>
+            <h2>Encontre receitas práticas e deliciosas para montar a sua ceia perfeita sem complicação.</h2>
+            <img src="imagem/foto-da-parte-inicio.png">
         </section>
+        <section id="sobre-nos"></section>
+            <h2>Sobre nós</h2>
+         <div class="texto-container">
+       <p>Nascemos do desejo de reunir o melhor da gastronomia natalina em um só lugar. Somos uma plataforma dedicada a transformar a preparação da ceia em um momento leve, prático e cheio de afeto. Aqui, você encontra desde os clássicos que atravessam gerações até receitas rápidas e criativas para surpreender a família. Nossa missão é ajudar você a criar memórias inesquecíveis ao redor da mesa, com ingredientes acessíveis e instruções passo a passo que funcionam na prática.</p>
+    </div>
         <section id="galeria">
-            <h2>FOTOS DE TREM DI CUMÊ</h2>
+            <h2>Galeria Natalina</h2>
+            <h3>Uma prévia deliciosa do que espera por você nas nossas receitas. Escolha o seu prato favorito e comece a preparar!</h3>
             <div>
-                <img src="imagem/imagem3.jpeg" alt="Foto Prato Mineiro 1">
-                <img src="imagem/imagem4.jpeg" alt="Foto Prato Mineiro 2">
-                <img src="imagem/imagem5.jpeg" alt="Foto Prato Mineiro 3">
-                <img src="imagem/imagem7.jpeg" alt="Foto Prato Mineiro 4">
-                <img src="imagem/imagem8.jpeg" alt="Foto Prato Mineiro 5">
-                <img src="imagem/imagem6.jpeg" alt="Foto Prato Mineiro 6">
+                <img src="imagem/peru-natalino.jpg" alt="Peru assado para o Natal.">
+                <img src="imagem/Rabanada-no-natal-1.jpg" alt="Travessa de rabanadas douradas.">
+                <img src="imagem/pernil-bonito.webp" alt="Pernil assado fatiado.">
+                <img src="imagem/maionese.jpg" alt="Salada de maionese na tigela.">
             </div>
-        
-        
-        <section id="contato">
-            <h2>CONTATO &amp; HORÁRIOS</h2>
-            <p>Atendimento por ordem de chegada e com reservas pelo nosso WhatsApp abaixo.</p>
-            
-            <h3>Funcionamento</h3>
-            <ul style="list-style-type: none; padding: 0; margin: 0;">
-                <li>SEXTA: 11h às 16h ( Feijoada Casarão )</li>
-                <li>SÁBADO: 11h às 16h</li>
-                <li>DOMINGO: 11h às 16h</li>
-                <li>FERIADOS: 11h às 16h</li>
-            </ul>
-
-            <h3>Localização</h3>
-            <address>
-                Alameda dos Coqueiros, 7 - Bandeirinhas, Betim - MG, 32657-600
-            </address>
-        </section>
-    </main>
-
-    <footer>
-        <p>© 2026 - Todos os direitos reservados ao Grupo AL - O Casarão Restaurante.</p>
-    </footer>
-
 </body>
 </html>
