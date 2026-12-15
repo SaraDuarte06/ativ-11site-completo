@@ -1,9 +1,77 @@
-    canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 9999;
-    }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.cabecalho {
+  position: relative;
+  background-color: rgb(233, 73, 33);
+  width: 100%;
+  min-height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 30px;
+  border-bottom: 2px solid #faeed6;
+}
+
+.cabecalho .titulo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.cabecalho .titulo h1 {
+  color: #01750a;
+  font-size: 35px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.cabecalho .menu {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  z-index: 3;
+}
+
+.cabecalho .menu a {
+  background-color: #01750a;
+  border-radius: 10px;
+  padding: 5px 10px;
+  color: #006e0f;
+  text-decoration: none;
+}
+.cabecalho .menu a {
+  background-color: #006e0f;
+  border-radius: 10px;
+  padding: 5px 10px;
+  color: #f3ead8;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+}
+
+.cabecalho .menu a:hover {
+  background-color: rgba(255, 255, 255, 0.18); /* Bem transparente, deixa o fundo aparecer */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.45); /* Contorno de vidro */
+  color: #006e0f; /* Texto branco para dar leitura sobre o fundo transparente */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+img {
+    max-width: 100%;
+    display: block;
+}
