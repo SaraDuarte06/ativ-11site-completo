@@ -3,7 +3,6 @@
   margin: 0;
   padding: 0;
 }
-
 html {
   scroll-behavior: smooth;
 }
@@ -14,8 +13,6 @@ body {
   background-color: #ffffff;
   color: #333333;
 }
-
-/* Cabeçalho */
 .cabecalho {
   position: sticky;
   top: 0;
@@ -30,10 +27,46 @@ body {
   z-index: 10;
 }
 
-.cabecalho .titulo h1 {
+.cabecalho .titulo h1{
   color: #ffffff;
   font-size: 26px;
   font-weight: 800;
+}
+  
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.cabecalho {
+  position: relative;
+  background-color: rgb(233, 73, 33);
+  width: 100%;
+  min-height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 30px;
+  border-bottom: 2px solid #faeed6;
+}
+
+.cabecalho .titulo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.cabecalho .titulo h1 {
+  color: #f1c4c4;
+  font-size: 35px;
+  font-family: Arial, Helvetica, sans-serif;
+
 }
 
 .cabecalho .menu {
@@ -43,7 +76,7 @@ body {
   gap: 8px;
   padding: 6px 12px;
   border-radius: 25px;
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(226, 196, 196, 0.18);
   border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
@@ -113,7 +146,6 @@ body {
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
 }
 
-/* Seções gerais */
 .secao {
   padding: 48px 20px;
   max-width: 1100px;
@@ -141,8 +173,6 @@ body {
   font-weight: 400;
   color: #555555;
 }
-
-/* Cardápio */
 .lista-cardapio {
   max-width: 1100px;
   margin: 0 auto;
@@ -170,7 +200,6 @@ body {
   color: #666666;
 }
 
-/* Galeria */
 #galeria .fotos-galeria {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -185,7 +214,6 @@ body {
   border: 1px solid #e6e6e6;
 }
 
-/* Rodapé */
 .rodape {
   background-color: #222222;
   color: #ffffff;
@@ -194,7 +222,6 @@ body {
   font-size: 14px;
 }
 
-/* Ajuste para telas menores */
 @media (max-width: 700px) {
   .cabecalho {
     flex-direction: column;
@@ -212,5 +239,38 @@ body {
 
   .hero-texto h2 {
     font-size: 15px;
-  }
+    flex-direction: row;
+    gap: 15px;
+    z-index: 3;
+}
+}
+
+.cabecalho .menu a {
+  background-color: #01750a;
+  border-radius: 10px;
+  padding: 5px 10px;
+  color: #006e0f;
+  text-decoration: none;
+}
+.cabecalho .menu a {
+  background-color: #006e0f;
+  border-radius: 10px;
+  padding: 5px 10px;
+  color: #f3ead8;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+}
+
+.cabecalho .menu a:hover {
+  background-color: rgba(255, 255, 255, 0.18); 
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.45); 
+  color: #006e0f; 
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+img {
+    max-width: 100%;
+    display: block;
 }
