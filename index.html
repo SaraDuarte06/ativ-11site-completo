@@ -1,48 +1,73 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <nav>
-            <ul>
-                <li><a href="#inicio">Início</a></li>
-                <li><a href="#sobre-nos">Sobre nós</a></li>
-                <li><a href="#galeria">Fotos</a></li>
-                <li><a href="#cardapio">Cardápio</a></li>
-            </ul>
-        </nav>
   <title>Sabores Natalinos</title>
-    <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-      <div class="barra-pesquisa">
-        <input type="text" id="campoBusca" placeholder="Ex.: Chicken, Cake, Soup..." />
-        <button id="btnBuscar">Buscar</button>
-        <button class="btn-secundario" id="btnAleatoria">Receita surpresa</button>
+  <header class="cabecalho">
+    <div class="titulo">
+      <h1>Sabores Natalinos</h1>
     </div>
-</header>
+    <nav class="menu" aria-label="Navegação principal">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#galeria">Galeria</a>
+    </nav>
+  </header>
+
   <main>
-        <section id="inicio">
-            <h1>O sabor do Natal começa aqui.</h1>
-            <h2>Encontre receitas práticas e deliciosas para montar a sua ceia perfeita sem complicação.</h2>
-            <img src="imagem/foto-da-parte-inicio.png">
-        </section>
-        <section id="sobre-nos"></section>
-            <h2>Sobre nós</h2>
-         <div class="texto-container">
-       <p>Nascemos do desejo de reunir o melhor da gastronomia natalina em um só lugar. Somos uma plataforma dedicada a transformar a preparação da ceia em um momento leve, prático e cheio de afeto. Aqui, você encontra desde os clássicos que atravessam gerações até receitas rápidas e criativas para surpreender a família. Nossa missão é ajudar você a criar memórias inesquecíveis ao redor da mesa, com ingredientes acessíveis e instruções passo a passo que funcionam na prática.</p>
-    </div>
-        <section id="galeria">
-            <h2>Galeria Natalina</h2>
-            <h3>Uma prévia deliciosa do que espera por você nas nossas receitas. Escolha o seu prato favorito e comece a preparar!</h3>
-            <div>
-                <img src="imagem/peru-natalino.jpg" alt="Peru assado para o Natal.">
-                <img src="imagem/Rabanada-no-natal-1.jpg" alt="Travessa de rabanadas douradas.">
-                <img src="imagem/pernil-bonito.webp" alt="Pernil assado fatiado.">
-                <img src="imagem/maionese.jpg" alt="Salada de maionese na tigela.">
-            </div>
-            <canvas></canvas>
-<script src="script.js"></script>
+    <section id="inicio">
+      <img src="imagem/Planejamento-da-ceia-de-natal.jpg" alt="Ceia de Natal" />
+      <div class="hero-texto">
+        <h1>O sabor do Natal começa aqui.</h1>
+        <h2>Encontre receitas práticas e deliciosas para montar a sua ceia perfeita sem complicação.</h2>
+      </div>
+    </section>
+
+    <section id="sobre" class="secao">
+      <h2>Sobre o Projeto</h2>
+      <p>
+        Reunimos ideias simples e saborosas para o almoço e a ceia de Natal, com opções para
+        pratos principais, acompanhamentos e sobremesas.
+      </p>
+    </section>
+
+    <section id="cardapio" class="secao secao-cinza">
+      <h2>Cardápio de Natal</h2>
+      <div class="lista-cardapio">
+        <article class="item-cardapio">
+          <h3>Pratos Principais</h3>
+          <p>Assados festivos, carnes suculentas e receitas práticas para o centro da mesa.</p>
+        </article>
+        <article class="item-cardapio">
+          <h3>Acompanhamentos</h3>
+          <p>Salpicão, arroz natalino, farofas crocantes e saladas frescas.</p>
+        </article>
+        <article class="item-cardapio">
+          <h3>Sobremesas</h3>
+          <p>Rabanadas, pavês, mousses e doces gelados para fechar a noite.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="galeria" class="secao">
+      <h2>Galeria</h2>
+      <h3>Inspirações para deixar a mesa ainda mais especial neste fim de ano.</h3>
+      <div class="fotos-galeria">
+        <img src="imagem/maionese.jpg" alt="Receita natalina 1" />
+        <img src="imagem/pernil-bonito.webp" alt="Receita natalina 2" />
+        <img src="imagem/peru-natalino.jpg" alt="Receita natalina 3" />
+        <img src="imagem/Rabanada-no-natal-1.jpg" alt="Receita natalina 4" />
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Sabores Natalinos — Receitas para celebrar em família.</p>
+  </footer>
 </body>
 </html>
