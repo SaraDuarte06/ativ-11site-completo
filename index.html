@@ -8,27 +8,30 @@
 </head>
 <body>
   <header class="cabecalho">
-    <div class="titulo">
-      <h1>Sabores Natalinos</h1>
-    </div>
-    <nav class="menu" aria-label="Navegação principal">
-      <a href="#inicio">Início</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#cardapio">Cardápio</a>
-      <a href="#galeria">Galeria</a>
+    <a class="logo" href="#inicio">Sabores Natalinos</a>
+    <form class="busca" role="search">
+      <input type="search" id="campo-busca" placeholder="Buscar receita" aria-label="Buscar receita" />
+      <button type="submit" class="botao-vidro">Buscar</button>
+    </form>
+    <nav class="menu">
+      <a href="#inicio" class="botao-vidro">Início</a>
+      <a href="#sobre" class="botao-vidro">Sobre</a>
+      <a href="#cardapio" class="botao-vidro">Cardápio</a>
+      <a href="#galeria" class="botao-vidro">Galeria</a>
     </nav>
   </header>
 
   <main>
     <section id="inicio">
-      <img src="imagem/Planejamento-da-ceia-de-natal.jpg" alt="Ceia de Natal" />
+      <img src="imagem/Planejamento-da-ceia-de-natal.jpg" alt="Mesa posta para a ceia de Natal" />
       <div class="hero-texto">
-        <h1>O sabor do Natal começa aqui.</h1>
-        <h2>Encontre receitas práticas e deliciosas para montar a sua ceia perfeita sem complicação.</h2>
+        <h1>O sabor do Natal começa aqui</h1>
+        <p>Encontre receitas práticas e deliciosas para montar a sua ceia perfeita sem complicação.</p>
+        <a href="#cardapio" class="botao-vidro">Ver o cardápio</a>
       </div>
     </section>
 
-    <section id="sobre" class="secao">
+    <section id="sobre" class="secao vidro">
       <h2>Sobre o Projeto</h2>
       <p>
         Reunimos ideias simples e saborosas para o almoço e a ceia de Natal, com opções para
@@ -36,39 +39,51 @@
       </p>
     </section>
 
-    <section id="cardapio" class="secao secao-cinza">
+    <section id="cardapio" class="secao vidro">
       <h2>Cardápio de Natal</h2>
+      <p id="sem-resultado" role="status" hidden>Nenhuma receita encontrada. Tente outra palavra.</p>
       <div class="lista-cardapio">
-        <article class="item-cardapio">
+        <article class="item-cardapio" data-categoria="pratos">
+          <img src="imagem/peru-natalino.jpg" alt="" />
           <h3>Pratos Principais</h3>
           <p>Assados festivos, carnes suculentas e receitas práticas para o centro da mesa.</p>
+          <button type="button" class="botao-vidro ver-receitas" aria-expanded="false" aria-controls="receitas-pratos">Ver receitas</button>
+          <div class="receitas" id="receitas-pratos" hidden></div>
         </article>
-        <article class="item-cardapio">
+        <article class="item-cardapio" data-categoria="acompanhamentos">
+          <img src="imagem/maionese.jpg" alt="" />
           <h3>Acompanhamentos</h3>
           <p>Salpicão, arroz natalino, farofas crocantes e saladas frescas.</p>
+          <button type="button" class="botao-vidro ver-receitas" aria-expanded="false" aria-controls="receitas-acompanhamentos">Ver receitas</button>
+          <div class="receitas" id="receitas-acompanhamentos" hidden></div>
         </article>
-        <article class="item-cardapio">
+        <article class="item-cardapio" data-categoria="sobremesas">
+          <img src="imagem/Rabanada-no-natal-1.jpg" alt="" />
           <h3>Sobremesas</h3>
           <p>Rabanadas, pavês, mousses e doces gelados para fechar a noite.</p>
+          <button type="button" class="botao-vidro ver-receitas" aria-expanded="false" aria-controls="receitas-sobremesas">Ver receitas</button>
+          <div class="receitas" id="receitas-sobremesas" hidden></div>
         </article>
       </div>
     </section>
 
-    <section id="galeria" class="secao">
+    <section id="galeria" class="secao vidro">
       <h2>Galeria</h2>
-      <h3>Inspirações para deixar a mesa ainda mais especial neste fim de ano.</h3>
+      <p>Inspirações para deixar a mesa ainda mais especial neste fim de ano.</p>
       <div class="fotos-galeria">
-        <img src="imagem/maionese.jpg" alt="Receita natalina 1" />
-        <img src="imagem/pernil-bonito.webp" alt="Receita natalina 2" />
-        <img src="imagem/peru-natalino.jpg" alt="Receita natalina 3" />
-        <img src="imagem/Rabanada-no-natal-1.jpg" alt="Receita natalina 4" />
+        <img src="imagem/maionese.jpg" alt="Salada de maionese" />
+        <img src="imagem/pernil-bonito.webp" alt="Pernil assado" />
+        <img src="imagem/peru-natalino.jpg" alt="Peru de Natal" />
+        <img src="imagem/Rabanada-no-natal-1.jpg" alt="Rabanadas" />
       </div>
     </section>
   </main>
 
   <footer class="rodape">
-    <p>Sabores Natalinos — Receitas para celebrar em família.</p>
-  </footer>       
-<script src="script.js"></script>
+    <p>Sabores Natalinos: receitas para celebrar em família.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="busca.js"></script>
 </body>
 </html>
