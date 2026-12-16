@@ -1,89 +1,541 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sabores Natalinos</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Coração de Mãe</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --border: #ececec;
+      --text: #222222;
+      --muted: #666666;
+      --accent: #dd2323;
+      --accent-dark: #c41c1c;
+      --accent-soft: #fff2ed;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-left: 6px;
+    }
+
+    .barra-pesquisa {
+      display: flex;
+      flex: 1;
+      max-width: 460px;
+      border: 1.5px solid #dcdcdc;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .barra-pesquisa input {
+      flex: 1;
+      border: none;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .barra-pesquisa button {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 0 18px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .barra-pesquisa button:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-secundario {
+      border: 1.5px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secundario:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .categorias-bar {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .categorias-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip:hover,
+    .chip.ativo {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    .hero-titulo {
+      margin-bottom: 24px;
+    }
+
+    .breadcrumb {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .hero-titulo h1 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero-titulo p {
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .secao-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .secao-header h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .contador {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .grelha-receitas {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.07);
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-corpo {
+      padding: 12px 14px;
+    }
+
+    .card-titulo {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .detalhe-receita {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: none;
+    }
+
+    .detalhe-receita.visivel {
+      display: block;
+    }
+
+    .detalhe-topo {
+      display: grid;
+      grid-template-columns: minmax(240px, 340px) 1fr;
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+
+    .detalhe-topo img {
+      width: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .tag-destaque {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .detalhe-info h2 {
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+    }
+
+    .ingredientes-lista {
+      columns: 2;
+      gap: 24px;
+      margin: 12px 0 20px;
+      padding-left: 18px;
+    }
+
+    .ingredientes-lista li {
+      margin-bottom: 6px;
+      break-inside: avoid;
+    }
+
+    .instrucoes {
+      white-space: pre-line;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: 10px;
+      color: #333;
+    }
+
+    .estado-mensagem {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px dashed #ddd;
+    }
+
+    @media (max-width: 720px) {
+      .detalhe-topo {
+        grid-template-columns: 1fr;
+      }
+      .ingredientes-lista {
+        columns: 1;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header class="cabecalho">
-    <a class="logo" href="#inicio">Sabores Natalinos</a>
-    <form class="busca" role="search">
-      <input type="search" id="campo-busca" placeholder="Buscar receita" aria-label="Buscar receita" />
-      <button type="submit" class="botao-vidro">Buscar</button>
-    </form>
-    <nav class="menu">
-      <a href="#inicio" class="botao-vidro">Início</a>
-      <a href="#sobre" class="botao-vidro">Sobre</a>
-      <a href="#cardapio" class="botao-vidro">Cardápio</a>
-      <a href="#galeria" class="botao-vidro">Galeria</a>
-    </nav>
+  <header>
+    <div class="topbar">
+      <a href="#" class="logo" id="logoLink">Coração de Mãe<span></span></a>
+
+      <div class="barra-pesquisa">
+        <input type="text" id="campoBusca" placeholder="Buscar receita em inglês (ex.: Chicken, Cake, Soup)..." />
+        <button id="btnBuscar">Buscar</button>
+      </div>
+
+      <button class="btn-secundario" id="btnAleatoria">Receita surpresa</button>
+    </div>
+
+    <div class="categorias-bar">
+      <div class="categorias-inner" id="barraCategorias">
+        <button class="chip ativo" data-tipo="nome" data-valor="Chicken">Destaques</button>
+        <button class="chip" data-tipo="categoria" data-valor="Seafood">Frutos do Mar</button>
+        <button class="chip" data-tipo="categoria" data-valor="Dessert">Sobremesas</button>
+        <button class="chip" data-tipo="categoria" data-valor="Pasta">Massas</button>
+        <button class="chip" data-tipo="categoria" data-valor="Beef">Carnes</button>
+        <button class="chip" data-tipo="categoria" data-valor="Vegetarian">Vegetarianas</button>
+      </div>
+    </div>
   </header>
 
   <main>
-    <section id="inicio">
-      <img src="imagem/Planejamento-da-ceia-de-natal.jpg" alt="Mesa posta para a ceia de Natal" />
-      <div class="hero-texto">
-        <h1>O sabor do Natal começa aqui</h1>
-        <p>Encontre receitas práticas e deliciosas para montar a sua ceia perfeita sem complicação.</p>
-        <a href="#cardapio" class="botao-vidro">Ver o cardápio</a>
-      </div>
+    <section class="hero-titulo">
+      <div class="breadcrumb">receitas &gt; pratos em destaque</div>
+      <h1>Receitas para celebrar e cozinhar em casa</h1>
     </section>
 
-    <section id="sobre" class="secao vidro">
-      <h2>Sobre o Projeto</h2>
-      <p>
-        Reunimos ideias simples e saborosas para o almoço e a ceia de Natal, com opções para
-        pratos principais, acompanhamentos e sobremesas.
-      </p>
-    </section>
+    <div class="secao-header">
+      <h2 id="tituloSecao">em destaque</h2>
+      <span class="contador" id="contadorResultados"></span>
+    </div>
 
-    <section id="cardapio" class="secao vidro">
-      <h2>Cardápio de Natal</h2>
-      <p id="sem-resultado" role="status" hidden>Nenhuma receita encontrada. Tente outra palavra.</p>
-      <div class="lista-cardapio">
-        <article class="item-cardapio" data-categoria="pratos">
-          <img src="imagem/peru-natalino.jpg" alt="" />
-          <h3>Pratos Principais</h3>
-          <p>Assados festivos, carnes suculentas e receitas práticas para o centro da mesa.</p>
-          <button type="button" class="botao-vidro ver-receitas" aria-expanded="false" aria-controls="receitas-pratos">Ver receitas</button>
-          <div class="receitas" id="receitas-pratos" hidden></div>
-        </article>
-        <article class="item-cardapio" data-categoria="acompanhamentos">
-          <img src="imagem/maionese.jpg" alt="" />
-          <h3>Acompanhamentos</h3>
-          <p>Salpicão, arroz natalino, farofas crocantes e saladas frescas.</p>
-          <button type="button" class="botao-vidro ver-receitas" aria-expanded="false" aria-controls="receitas-acompanhamentos">Ver receitas</button>
-          <div class="receitas" id="receitas-acompanhamentos" hidden></div>
-        </article>
-        <article class="item-cardapio" data-categoria="sobremesas">
-          <img src="imagem/Rabanada-no-natal-1.jpg" alt="" />
-          <h3>Sobremesas</h3>
-          <p>Rabanadas, pavês, mousses e doces gelados para fechar a noite.</p>
-          <button type="button" class="botao-vidro ver-receitas" aria-expanded="false" aria-controls="receitas-sobremesas">Ver receitas</button>
-          <div class="receitas" id="receitas-sobremesas" hidden></div>
-        </article>
-      </div>
-    </section>
+    <div id="areaResultados">
+      <div class="estado-mensagem">A carregar receitas...</div>
+    </div>
 
-    <section id="galeria" class="secao vidro">
-      <h2>Galeria</h2>
-      <p>Inspirações para deixar a mesa ainda mais especial neste fim de ano.</p>
-      <div class="fotos-galeria">
-        <img src="imagem/maionese.jpg" alt="Salada de maionese" />
-        <img src="imagem/pernil-bonito.webp" alt="Pernil assado" />
-        <img src="imagem/peru-natalino.jpg" alt="Peru de Natal" />
-        <img src="imagem/Rabanada-no-natal-1.jpg" alt="Rabanadas" />
-      </div>
-    </section>
+    <section class="detalhe-receita" id="painelDetalhe"></section>
   </main>
 
-  <footer class="rodape">
-    <p>Sabores Natalinos: receitas para celebrar em família.</p>
-  </footer>
+  <script>
+    const API_BASE = "https://www.themealdb.com/api/json/v1/1";
 
-  <script src="script.js"></script>
-  <script src="busca.js"></script>
+    const campoBusca = document.getElementById("campoBusca");
+    const btnBuscar = document.getElementById("btnBuscar");
+    const btnAleatoria = document.getElementById("btnAleatoria");
+    const barraCategorias = document.getElementById("barraCategorias");
+    const areaResultados = document.getElementById("areaResultados");
+    const painelDetalhe = document.getElementById("painelDetalhe");
+    const tituloSecao = document.getElementById("tituloSecao");
+    const contadorResultados = document.getElementById("contadorResultados");
+
+    function limparChipAtivo() {
+      document.querySelectorAll(".chip").forEach((c) => c.classList.remove("ativo"));
+    }
+
+    function renderizarCartoes(meals, metaExtra = "") {
+      painelDetalhe.classList.remove("visivel");
+
+      if (!meals || meals.length === 0) {
+        contadorResultados.textContent = "0 receitas";
+        areaResultados.innerHTML = `
+          <div class="estado-mensagem">
+            Nenhuma receita encontrada. Tenta pesquisar por outro termo em inglês (ex.: <strong>Salmon</strong>, <strong>Pie</strong>, <strong>Rice</strong>).
+          </div>
+        `;
+        return;
+      }
+
+      contadorResultados.textContent = `${meals.length} receita(s)`;
+
+      const cardsHtml = meals
+        .map((meal) => {
+          const subtitulo = meal.strCategory || meal.strArea || metaExtra || "Receita";
+          return `
+            <article class="card" data-id="${meal.idMeal}">
+              <img src="${meal.strMealThumb}/medium" alt="${meal.strMeal}" loading="lazy" />
+              <div class="card-corpo">
+                <div class="card-titulo">${meal.strMeal}</div>
+                <div class="card-meta">${subtitulo}</div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      areaResultados.innerHTML = `<div class="grelha-receitas">${cardsHtml}</div>`;
+
+      document.querySelectorAll(".card").forEach((card) => {
+        card.addEventListener("click", () => {
+          abrirDetalhesReceita(card.dataset.id);
+        });
+      });
+    }
+
+    async function abrirDetalhesReceita(idMeal) {
+      painelDetalhe.classList.add("visivel");
+      painelDetalhe.innerHTML = `<div class="estado-mensagem">A carregar detalhes da receita...</div>`;
+      painelDetalhe.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      try {
+        const res = await fetch(`${API_BASE}/lookup.php?i=${encodeURIComponent(idMeal)}`);
+        const data = await res.json();
+        const meal = data.meals?.[0];
+
+        if (!meal) {
+          painelDetalhe.innerHTML = `<div class="estado-mensagem">Não foi possível carregar os detalhes.</div>`;
+          return;
+        }
+
+        const ingredientes = [];
+        for (let i = 1; i <= 20; i++) {
+          const ing = meal[`strIngredient${i}`]?.trim();
+          const qtd = meal[`strMeasure${i}`]?.trim();
+          if (ing) {
+            ingredientes.push(`<li>${qtd ? `<strong>${qtd}</strong> — ` : ""}${ing}</li>`);
+          }
+        }
+
+        painelDetalhe.innerHTML = `
+          <div class="detalhe-topo">
+            <img src="${meal.strMealThumb}" alt="${meal.strMeal}" />
+            <div class="detalhe-info">
+              <span class="tag-destaque">${meal.strCategory || "Receita"} · ${meal.strArea || "Internacional"}</span>
+              <h2>${meal.strMeal}</h2>
+              <h3>Ingredientes</h3>
+              <ul class="ingredientes-lista">${ingredientes.join("")}</ul>
+            </div>
+          </div>
+          <h3>Modo de preparação</h3>
+          <div class="instrucoes">${meal.strInstructions}</div>
+        `;
+      } catch (err) {
+        console.error(err);
+        painelDetalhe.innerHTML = `<div class="estado-mensagem">Erro ao ligar à API do TheMealDB.</div>`;
+      }
+    }
+
+    async function buscarPorNome(termo) {
+      tituloSecao.textContent = `resultados para "${termo}"`;
+      areaResultados.innerHTML = `<div class="estado-mensagem">A pesquisar receitas...</div>`;
+
+      try {
+        const res = await fetch(`${API_BASE}/search.php?s=${encodeURIComponent(termo)}`);
+        const data = await res.json();
+        renderizarCartoes(data.meals);
+      } catch (err) {
+        console.error(err);
+        areaResultados.innerHTML = `<div class="estado-mensagem">Erro de ligação ao buscar receitas.</div>`;
+      }
+    }
+
+    async function filtrarPorCategoria(categoria, rotulo) {
+      tituloSecao.textContent = rotulo.toLowerCase();
+      areaResultados.innerHTML = `<div class="estado-mensagem">A carregar categoria ${rotulo}...</div>`;
+
+      try {
+        const res = await fetch(`${API_BASE}/filter.php?c=${encodeURIComponent(categoria)}`);
+        const data = await res.json();
+        renderizarCartoes(data.meals, rotulo);
+      } catch (err) {
+        console.error(err);
+        areaResultados.innerHTML = `<div class="estado-mensagem">Erro ao filtrar categoria.</div>`;
+      }
+    }
+
+    async function carregarAleatoria() {
+      limparChipAtivo();
+      tituloSecao.textContent = "receita surpresa";
+      areaResultados.innerHTML = `<div class="estado-mensagem">A sortear uma receita...</div>`;
+
+      try {
+        const res = await fetch(`${API_BASE}/random.php`);
+        const data = await res.json();
+        renderizarCartoes(data.meals);
+        if (data.meals?.[0]) {
+          abrirDetalhesReceita(data.meals[0].idMeal);
+        }
+      } catch (err) {
+        console.error(err);
+        areaResultados.innerHTML = `<div class="estado-mensagem">Erro ao carregar receita aleatória.</div>`;
+      }
+    }
+
+    btnBuscar.addEventListener("click", () => {
+      const termo = campoBusca.value.trim();
+      if (!termo) return;
+      limparChipAtivo();
+      buscarPorNome(termo);
+    });
+
+    campoBusca.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        btnBuscar.click();
+      }
+    });
+
+    btnAleatoria.addEventListener("click", carregarAleatoria);
+
+    barraCategorias.addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      limparChipAtivo();
+      chip.classList.add("ativo");
+
+      const { tipo, valor } = chip.dataset;
+      if (tipo === "nome") {
+        tituloSecao.textContent = "em destaque";
+        buscarPorNome(valor);
+      } else if (tipo === "categoria") {
+        filtrarPorCategoria(valor, chip.textContent);
+      }
+    });
+
+    document.getElementById("logoLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      campoBusca.value = "";
+      document.querySelector('.chip[data-tipo="nome"]').click();
+    });
+
+    buscarPorNome("Chicken");
+  </script>
 </body>
 </html>
